@@ -63,16 +63,13 @@ bdi{unicode-bidi:isolate}
 .brand small{font-family:var(--body);font-weight:400;font-size:.92rem;color:var(--muted);margin-inline-start:10px}
 .top nav{display:flex;align-items:center;gap:22px;font-family:var(--ui);font-weight:500;font-size:.95rem}
 .top nav a{text-decoration:none;color:var(--muted);transition:color .25s var(--ease)}
-.top nav a:hover{color:var(--ink)}
 .top nav .btn{color:var(--on-cta)}
 
 /* buttons, pills */
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--ui);font-weight:700;font-size:1rem;text-decoration:none;border-radius:var(--r-pill);padding:14px 28px;background:var(--cta);color:var(--on-cta);border:0;cursor:pointer;min-height:44px;transition:background-color .2s var(--ease),transform .2s var(--ease)}
-.btn:hover{background:var(--cta-hover)}
 .btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
 .btn.sm{padding:9px 18px;font-size:.92rem}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:color-mix(in srgb,var(--olive) 55%,transparent);background:transparent}
 .pill{display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;color:var(--olive);background:color-mix(in srgb,var(--olive) 12%,transparent);border-radius:var(--r-pill);padding:3px 11px;direction:ltr}
 .eyebrow{display:block;font-family:var(--ui);font-weight:500;font-size:.95rem;color:var(--olive);margin-bottom:14px}
 
@@ -81,9 +78,10 @@ main{position:relative}
 #thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 #thread path{fill:none;stroke:var(--olive);stroke-width:1.75;stroke-linecap:round;opacity:.85}
 .node{position:absolute;inset-inline-start:var(--node-x);width:10px;height:10px;border-radius:50%;background:var(--olive);box-shadow:0 0 0 6px color-mix(in srgb,var(--olive-deep) 70%,transparent);transform:translateX(50%);z-index:3}
-.node.on{animation:pulse 2.4s var(--ease) infinite}
+.node::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:color-mix(in srgb,var(--olive) 35%,transparent);opacity:0;pointer-events:none}
+.node.on::after{animation:ring 2.4s var(--ease) infinite}
 .node.end{width:18px;height:18px;box-shadow:0 0 0 9px color-mix(in srgb,var(--olive-deep) 70%,transparent),0 0 0 18px color-mix(in srgb,var(--olive-deep) 30%,transparent)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--olive-deep) 70%,transparent)}50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--olive-deep) 25%,transparent)}}
+@keyframes ring{0%{opacity:.6;transform:scale(.7)}100%{opacity:0;transform:scale(1.9)}}
 section{position:relative;z-index:1;padding-block:clamp(52px,6.5vw,92px)}
 section.alt{background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg-2) 85%,transparent) 90px,color-mix(in srgb,var(--bg-2) 85%,transparent) calc(100% - 90px),transparent)}
 .head{position:relative;max-width:760px}
@@ -143,17 +141,17 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:700;line-height:1.15;letter-
 /* services accordion */
 .svcs{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:14px}
 .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);transition:border-color .25s var(--ease)}
-.svc:hover,.svc.open{border-color:color-mix(in srgb,var(--olive) 45%,transparent)}
+.svc.open{border-color:color-mix(in srgb,var(--olive) 45%,transparent)}
 .svc-head{display:flex;align-items:center;gap:16px;padding:20px 26px}
 .svc-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--olive);background:color-mix(in srgb,var(--olive) 12%,transparent)}
 .svc-ico svg{width:24px;height:24px}
 .svc h3{flex:1;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.6rem);margin:0}
 .more{flex:none;display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--ui);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:var(--r-pill);padding:9px 16px;cursor:pointer;transition:border-color .25s var(--ease),background .25s var(--ease)}
-.more:hover{border-color:var(--olive)}
 .more{min-height:44px;min-width:44px;justify-content:center}
-.more .chev{width:16px;height:16px;transition:transform .35s var(--ease)}
+.more .chev{width:16px;height:16px;transition:transform .25s var(--ease)}
 .svc.open .more .chev{transform:rotate(180deg)}
-.svc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--ease)}
+.svc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .2s var(--ease)}
+.svc.open .svc-body{transition-duration:.3s}
 .js .svc:not(.open) .svc-body{grid-template-rows:0fr}
 .svc-inner{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:start;padding:0 26px}
 .svc.open .svc-inner,html:not(.js) .svc-inner{padding-bottom:26px}
@@ -215,21 +213,7 @@ h1,h2,h3{text-wrap:balance}
 
 /* before / after */
 .ba{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
-.toggle{display:inline-flex;padding:4px;border-radius:var(--r-pill);background:var(--bg);border:1px solid var(--line)}
-.toggle button{font:inherit;font-family:var(--ui);font-weight:700;font-size:.98rem;color:var(--muted);background:transparent;border:0;border-radius:var(--r-pill);padding:9px 22px;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
-.toggle button[aria-pressed="true"]{background:var(--cta);color:var(--on-cta)}
 .ba-cap{color:var(--muted);margin-top:18px;min-height:1.7em}
-.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px}
-.steps.after{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
-.steps li{position:relative;display:flex}
-.steps .box{flex:1;border-radius:14px;padding:12px 14px;font-size:.96rem;line-height:1.45;transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-24px;top:50%;width:18px;height:12px;transform:translateY(-50%);background-repeat:no-repeat;background-size:contain}
-.steps.before .box{border:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);color:var(--muted)}
-.steps.before li:last-child .box{color:var(--ink);border-style:solid}
-.steps.before li:not(:last-child)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14' fill='none' stroke='%23A9B2A6' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M21 7c-3-4-5 4-8 0s-5 4-8 0M5 7l3-3M5 7l3 3'/%3E%3C/svg%3E")}
-.steps.after .box{border:1px solid color-mix(in srgb,var(--olive) 45%,transparent);background:color-mix(in srgb,var(--olive) 9%,transparent)}
-.steps.after li:not(:last-child)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14' fill='none' stroke='%239CAF6E' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M21 7H5M5 7l4-4M5 7l4 4'/%3E%3C/svg%3E")}
-.steps[hidden]{display:none}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,80px);align-items:center;margin-top:0}
@@ -245,7 +229,6 @@ h1,h2,h3{text-wrap:balance}
 /* field */
 .cases{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
 .case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:30px;transition:border-color .25s var(--ease),transform .25s var(--ease)}
-.case:hover{border-color:color-mix(in srgb,var(--olive) 45%,transparent)}
 .case h3{font-family:var(--display);font-size:1.6rem;margin:12px 0 8px}
 .case>p{color:var(--muted);margin-bottom:20px}
 .quotes{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:22px}
@@ -259,7 +242,7 @@ h1,h2,h3{text-wrap:balance}
 .faq-list details{border-bottom:1px solid var(--line)}
 .faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--ui);font-weight:700;font-size:1.1rem}
 .faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary .x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid color-mix(in srgb,var(--olive) 45%,transparent);display:grid;place-items:center;transition:transform .3s var(--ease),background .3s var(--ease)}
+.faq-list summary .x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid color-mix(in srgb,var(--olive) 45%,transparent);display:grid;place-items:center;transition:transform .25s var(--ease),background-color .25s var(--ease)}
 .faq-list summary .x svg{width:12px;height:12px;stroke:var(--olive);stroke-width:2.2;stroke-linecap:round}
 .faq-list details[open] summary .x{transform:rotate(45deg);background:color-mix(in srgb,var(--olive) 14%,transparent)}
 .faq-list details p{color:var(--muted);padding-bottom:24px;max-width:66ch}
@@ -276,15 +259,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-bloc
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
 
 /* reveal */
-.rv{transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
-.rv.pre{opacity:0;transform:translateY(18px)}
+.rv{transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.rv.pre{opacity:0;transform:translateY(12px)}
 
 @media (min-width:761px) and (max-width:1100px){
-  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .steps.before li:nth-child(3)::after{display:none}
 }
 @media (max-width:900px){
   .hero-grid,.about-grid{grid-template-columns:1fr}
@@ -298,14 +278,26 @@ footer a:hover{color:var(--ink)}
   .brand small{display:none}
   .pains li{grid-template-columns:1fr;gap:6px}
   .plans,.creds{grid-template-columns:1fr}
-  .steps,.steps.after{grid-template-columns:1fr;gap:26px}
-  .steps li:not(:last-child)::after{inset-inline-end:auto;inset-inline-start:24px;top:auto;bottom:-21px;transform:rotate(-90deg)}
   .flow li{--x:0px!important}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv.pre{opacity:1;transform:none}
+}
+
+/* mobile-native: no tap flash, instant taps, controls not text-selectable */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,[role=button]{touch-action:manipulation}
+button,.btn,summary,.more{-webkit-user-select:none;user-select:none}
+@media (hover:hover) and (pointer:fine){
+  .top nav a:hover{color:var(--ink)}
+  .btn:hover{background:var(--cta-hover)}
+  .btn.ghost:hover{border-color:color-mix(in srgb,var(--olive) 55%,transparent);background:transparent}
+  .more:hover{border-color:var(--olive)}
+  .case:hover{border-color:color-mix(in srgb,var(--olive) 45%,transparent)}
+  footer a:hover{color:var(--ink)}
+  .svc:hover{border-color:color-mix(in srgb,var(--olive) 45%,transparent)}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -359,7 +351,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="layers" class="alt">
   <div class="wrap t">
-    <div class="head rv">
+    <div class="head">
       <span class="node" aria-hidden="true"></span>
       <h2>מה אני בונה</h2>
       <p class="lede">כל עבודה מתחילה באפיון של התהליך, ורק אחר כך בבנייה.</p>
@@ -424,13 +416,13 @@ footer a:hover{color:var(--ink)}
         </div>
       </li>
     </ol>
-    <p class="vat rv">כל המחירים לפני מע״מ.</p>
+    <p class="vat">כל המחירים לפני מע״מ.</p>
   </div>
 </section>
 
 <section id="scan" class="alt">
   <div class="wrap t">
-    <div class="head rv">
+    <div class="head">
       <span class="node" aria-hidden="true"></span>
       <h2>איך העסק שלכם מופיע בגוגל מפות?</h2>
     </div>
@@ -450,7 +442,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="start">
   <div class="wrap t">
-    <div class="head rv">
+    <div class="head">
       <span class="node" aria-hidden="true"></span>
       <h2>משיחה קצרה לתוכנית עבודה</h2>
     </div>
@@ -467,7 +459,7 @@ footer a:hover{color:var(--ink)}
     <span class="node" aria-hidden="true" style="top:10px"></span>
     <div class="about-grid">
       <div class="portrait-wrap rv"><img class="portrait" src="img/roei.webp" alt="רועי גרימברג" width="480" height="600" loading="lazy"></div>
-      <div class="head rv" style="--d:80ms">
+      <div class="head" style="--d:80ms">
         <h2>רועי גרימברג</h2>
         <p class="body">מהנדס ומפתח שמלווה עסקים קטנים בטכנולוגיה, אוטומציה ו-<bdi>AI</bdi>, וגם באסטרטגיה ובצמיחה עסקית. אני מתחיל מהכלים שכבר קיימים, מפתח חדשים רק כשבאמת צריך, ומסביר כל פתרון בשפה פשוטה.</p>
         <blockquote>היום כל אחד יכול להרים מערכת בכמה שעות. החלק הקשה הוא להחליט מה המערכת צריכה לעשות.</blockquote>
@@ -485,7 +477,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="field">
   <div class="wrap t">
-    <div class="head rv">
+    <div class="head">
       <span class="node" aria-hidden="true"></span>
       <h2>סיפורים מהשטח</h2>
     </div>
@@ -523,7 +515,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="faq" class="alt">
   <div class="wrap t">
-    <div class="head rv">
+    <div class="head">
       <span class="node" aria-hidden="true"></span>
       <h2>מה שבעלי עסקים שואלים לפני שמתחילים</h2>
     </div>
@@ -542,7 +534,7 @@ footer a:hover{color:var(--ink)}
 
 <section id="contact" class="contact">
   <div class="wrap t">
-    <div class="head rv">
+    <div class="head">
       <span class="node end" aria-hidden="true"></span>
       <h2>בואו נתחיל בשיחה</h2>
       <p class="lede">שיחת היכרות של חצי שעה, ללא תשלום, בזמן שנוח לכם.</p>
@@ -784,18 +776,6 @@ footer a:hover{color:var(--ink)}
     }
   }
 
-  /* Before / after toggle */
-  var caps={before:'שישה צעדים ידניים, וכל אחד מהם יכול ליפול בין הכיסאות.',after:'שלושה צעדים, ורובם קורים בלי שתצטרכו לזכור אותם.'};
-  document.querySelectorAll('.toggle button').forEach(function(b){
-    b.addEventListener('click',function(){
-      var show=b.getAttribute('data-show');
-      document.querySelectorAll('.toggle button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
-      document.getElementById('ba-before').hidden = show!=='before';
-      document.getElementById('ba-after').hidden = show!=='after';
-      document.getElementById('ba-cap').textContent=caps[show];
-      rebuild();
-    });
-  });
 
 
   /* Services: collapsed cards that open on "מידע נוסף" (content stays visible without JS) */
@@ -809,7 +789,7 @@ footer a:hover{color:var(--ink)}
       btn.setAttribute('aria-expanded',open?'true':'false');
       btn.querySelector('.lbl').textContent=open?'סגירה':'מידע נוסף';
       body.inert=!open;
-      setTimeout(rebuild,520);
+      setTimeout(rebuild,320);
     });
   });
 

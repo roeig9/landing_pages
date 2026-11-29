@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl" data-theme="paper">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#F4F2EA">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מדיניות פרטיות · רועי גרימברג</title>
 <meta name="description" content="מדיניות הפרטיות של האתר של רועי גרימברג: איזה מידע נאסף, למה הוא משמש ומה הזכויות שלכם.">
@@ -47,10 +48,8 @@ bdi{unicode-bidi:isolate}
 .brand{font-weight:700;font-size:1.2rem;text-decoration:none;letter-spacing:-.01em}
 .brand small{font-weight:400;font-size:.9rem;color:var(--muted);margin-inline-start:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:1rem;text-decoration:none;border-radius:var(--r-pill);padding:12px 26px;min-height:44px;background:var(--cta);color:var(--on-cta);border:0;cursor:pointer;transition:background-color .2s var(--ease),transform .2s var(--ease)}
-.btn:hover{background:var(--cta-hover)}
 .btn:active{transform:scale(.97);transition-duration:.12s}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:color-mix(in srgb,var(--olive) 55%,transparent)}
 .btn.sm{padding:8px 18px;font-size:.92rem}
 .btn[disabled]{opacity:.6;cursor:progress}
 .btn svg{width:18px;height:18px}
@@ -59,7 +58,6 @@ input,textarea,select{caret-color:var(--olive);accent-color:var(--olive)}
 .foot .bar{max-width:1120px;margin:0 auto;padding:26px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 .foot nav{display:flex;gap:20px;flex-wrap:wrap}
 .foot a{text-decoration:none}
-.foot a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* reading page on paper */
 .top .bar,.foot .bar{max-width:760px}
@@ -79,6 +77,16 @@ main a{color:var(--olive)}
 .box dd{margin:0 0 8px;color:var(--muted)}
 .box dd:last-child{margin-bottom:0}
 .ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* mobile-native: no tap flash, instant taps, controls not text-selectable */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,[role=button]{touch-action:manipulation}
+button,.btn,summary,.more{-webkit-user-select:none;user-select:none}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--cta-hover)}
+  .btn.ghost:hover{border-color:color-mix(in srgb,var(--olive) 55%,transparent)}
+  .foot a:hover{color:var(--ink)}
+}
 </style>
 <link rel="canonical" href="https://roeigrimberg.com/privacy">
 </head>
